@@ -559,23 +559,7 @@ hm += f'''<section class="hero-full" id="hero"><div class="scene" aria-hidden="t
 {ig_home("")}<section id="try-first"><div class="wrap"><span class="kicker">بدون ریسک</span><h2>اول ببینید، بعد درباره‌ی هزینه صحبت می‌کنیم</h2>
 <ol class="steps"><li><b>کارتان را بگویید</b><span>یک کار تکراری که شما را خسته می‌کند.</span></li><li><b>نتیجه را ببینید</b><span>بررسی و نمونه‌ی اولیه‌ی کار رایگان است.</span></li><li><b>بعد هزینه</b><span>وقتی دیدید چه‌قدر به دردتان می‌خورد، هزینه‌ی منصفانه را با هم مشخص می‌کنیم.</span></li></ol></div></section>
 {SPECIAL_SEC}
-<section id="auto-site"><div class="wrap"><span class="kicker">خودِ سایت هم خودکار است</span><h2>پشتیبانی و کارهای تکراری این سایت را هم سپرده‌ایم به اتوماسیون</h2>
-<p class="intro">همان کاری که برای شما می‌کنیم، روی همین سایت اجرا شده. امتحان کنید.</p>
-<div class="as-grid">
-<div class="as-box"><h3>پشتیبانی فوری</h3><p class="muted">سوالتان را بنویسید. جواب همان لحظه می‌آید، بدون انتظار.</p>
-<input id="sq" type="text" placeholder="مثلاً: قیمت سایت چقدر است؟" autocomplete="off" aria-label="سوال شما">
-<div id="sq-chips" class="exs"></div><div id="sq-out" aria-live="polite"></div></div>
-<div class="as-box"><h3>درخواست آماده در ۱۰ ثانیه</h3><p class="muted">نیازتان را انتخاب کنید. پیام کامل خودکار ساخته و به واتس‌اپ می‌رود.</p>
-<label for="rq-n">چه نیازی دارید؟</label>
-<select id="rq-n"><option>اتوماسیون کار تکراری</option><option>طراحی سایت یا فروشگاه</option><option>پنل یا ابزار داخلی</option><option>شبکه و مانیتورینگ</option></select>
-<label for="rq-t">شرح کوتاه</label><textarea id="rq-t" rows="3" placeholder="مثلاً: هر روز ۲۰ گزارش را دستی می‌سازیم"></textarea>
-<a class="btn" id="rq-go" href="#contact" style="margin-top:10px;text-align:center">ساخت و ارسال پیام</a></div></div>
-<ul class="as-list" aria-label="کارهایی که خودکار انجام می‌شود">
-<li>تاریخ و ساعت شمسی بالای صفحه خودکار است</li>
-<li>همه‌ی صفحه‌ها و نقشه‌ی سایت با یک دستور ساخته می‌شوند</li>
-<li>پاسخ سوال‌های پشتیبانی فوری و بدون انسان است</li>
-<li>پیام درخواست قیمت خودکار نوشته می‌شود</li>
-<li>سایت برای گوگل خودکار آماده شده (عنوان، توضیح، نقشه)</li></ul></div></section>
+
 <div class="ribbon rib2" aria-hidden="true"><div class="rtrack rev">{"".join("<span>"+x+"</span>" for x in R2*2)}</div></div>
 {CONTACT}
 {foot(r)}'''
