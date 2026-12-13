@@ -1,0 +1,122 @@
+{
+ "demo": true,
+ "generated": "2026-12-13T08:00:00+00:00",
+ "account": {
+  "username": "",
+  "name": "نمونه"
+ },
+ "posts": [
+  {
+   "id": "demo0",
+   "caption": "شروع یک روز خوب با یک فنجان قهوه ☕\nپست نمونه برای نمایش نحوه‌ی کار سیستم.",
+   "tags": [
+    "قهوه",
+    "نمونه"
+   ],
+   "images": [
+    "assets/ig/demo-0-0.svg"
+   ],
+   "type": "IMAGE",
+   "permalink": "https://instagram.com/",
+   "timestamp": "2026-12-12T10:00:00+0000"
+  },
+  {
+   "id": "demo1",
+   "caption": "کارت‌های جدید رسید.",
+   "tags": [
+    "چاپ"
+   ],
+   "images": [
+    "assets/ig/demo-1-0.svg"
+   ],
+   "type": "IMAGE",
+   "permalink": "https://instagram.com/",
+   "timestamp": "2026-12-11T10:00:00+0000"
+  },
+  {
+   "id": "demo2",
+   "caption": "طرح‌های زمستانی آماده است.",
+   "tags": [
+    "طراحی",
+    "زمستان"
+   ],
+   "images": [
+    "assets/ig/demo-2-0.svg",
+    "assets/ig/demo-2-1.svg",
+    "assets/ig/demo-2-2.svg"
+   ],
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://instagram.com/",
+   "timestamp": "2026-12-10T10:00:00+0000"
+  },
+  {
+   "id": "demo3",
+   "caption": "بسته‌بندی تازه‌ی محصولات.",
+   "tags": [
+    "محصول",
+    "نمونه"
+   ],
+   "images": [
+    "assets/ig/demo-3-0.svg"
+   ],
+   "type": "IMAGE",
+   "permalink": "https://instagram.com/",
+   "timestamp": "2026-12-09T10:00:00+0000"
+  },
+  {
+   "id": "demo4",
+   "caption": "ویترین این هفته.",
+   "tags": [
+    "فروشگاه"
+   ],
+   "images": [
+    "assets/ig/demo-4-0.svg"
+   ],
+   "type": "IMAGE",
+   "permalink": "https://instagram.com/",
+   "timestamp": "2026-12-08T10:00:00+0000"
+  },
+  {
+   "id": "demo5",
+   "caption": "دفترچه‌های دست‌ساز.",
+   "tags": [
+    "دست‌ساز"
+   ],
+   "images": [
+    "assets/ig/demo-5-0.svg",
+    "assets/ig/demo-5-1.svg",
+    "assets/ig/demo-5-2.svg"
+   ],
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://instagram.com/",
+   "timestamp": "2026-12-07T10:00:00+0000"
+  },
+  {
+   "id": "demo6",
+   "caption": "شمع‌های معطر زمستانی.",
+   "tags": [
+    "دست‌ساز",
+    "زمستان"
+   ],
+   "images": [
+    "assets/ig/demo-6-0.svg"
+   ],
+   "type": "IMAGE",
+   "permalink": "https://instagram.com/",
+   "timestamp": "2026-12-06T10:00:00+0000"
+  },
+  {
+   "id": "demo7",
+   "caption": "خاطرات یک سال گذشته.",
+   "tags": [
+    "عکس"
+   ],
+   "images": [
+    "assets/ig/demo-7-0.svg"
+   ],
+   "type": "IMAGE",
+   "permalink": "https://instagram.com/",
+   "timestamp": "2026-12-05T10:00:00+0000"
+  }
+ ]
+}

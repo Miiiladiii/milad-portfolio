@@ -14,16 +14,23 @@
 
   function snow() {
     var cv = document.getElementById('snow'); if (!cv || calm) return;
-    var x = cv.getContext('2d'), W, H, F = [], N = window.innerWidth < 700 ? 30 : 60, run = true;
+    var x = cv.getContext('2d'), W, H, F = [], N = window.innerWidth < 700 ? 26 : 52, run = true;
+    var G = ['✓', '⚙', '✉', '⏱', '01', '</>', '%', '✓', '10'];
     function size() { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
     size(); window.addEventListener('resize', size);
-    for (var i = 0; i < N; i++) F.push({ x: Math.random() * 2000, y: Math.random() * 1200, r: Math.random() * 2.4 + .8, v: Math.random() * .7 + .35, p: Math.random() * 6 });
+    for (var i = 0; i < N; i++) {
+      var g = i % 3 === 0 ? null : G[i % G.length];
+      F.push({ x: Math.random() * 2000, y: Math.random() * 1200, r: Math.random() * 2 + .8, s: Math.random() * 10 + 13, v: Math.random() * .7 + .35, p: Math.random() * 6, g: g, o: Math.random() * .3 + .25 });
+    }
     function step() {
-      if (!run) return; x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath();
-      for (var i = 0; i < F.length; i++) { var f = F[i]; f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .4;
-        if (f.y > H) { f.y = -5; f.x = Math.random() * W; } if (f.x > W) f.x = 0; if (f.x < 0) f.x = W;
-        x.moveTo(f.x, f.y); x.arc(f.x, f.y, f.r, 0, 6.3); }
-      x.fill(); requestAnimationFrame(step);
+      if (!run) return; x.clearRect(0, 0, W, H); x.textAlign = 'center';
+      for (var i = 0; i < F.length; i++) {
+        var f = F[i]; f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .4;
+        if (f.y > H + 20) { f.y = -20; f.x = Math.random() * W; } if (f.x > W) f.x = 0; if (f.x < 0) f.x = W;
+        if (f.g) { x.font = '700 ' + f.s + 'px Tahoma,sans-serif'; x.fillStyle = f.g === '✓' ? 'rgba(134,239,172,' + f.o + ')' : 'rgba(186,230,253,' + f.o + ')'; x.fillText(f.g, f.x, f.y); }
+        else { x.fillStyle = 'rgba(255,255,255,.8)'; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.3); x.fill(); }
+      }
+      requestAnimationFrame(step);
     }
     document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) step(); });
     step();
@@ -32,7 +39,7 @@
   /* کلمه‌ی چرخان در تیتر */
   function rotate() {
     var r = document.getElementById('rot'); if (!r || calm) return;
-    var w = ['تکراری', 'اداری', 'شبکه‌ای', 'روزمره', 'وقت‌گیر'], i = 0;
+    var w = ['گزارش‌گیری', 'پاسخ به پیام‌ها', 'ثبت فاکتور', 'یادآوری پرداخت', 'ارسال ایمیل', 'بررسی سیستم‌ها', 'ثبت سفارش'], i = 0;
     setInterval(function () { r.classList.add('out'); setTimeout(function () { i = (i + 1) % w.length; r.textContent = w[i]; r.classList.remove('out'); }, 350); }, 2400);
   }
 
@@ -71,7 +78,7 @@
 
   /* پشتیبانی فوری و ساخت خودکار درخواست */
   var KB = [
-    { q: 'قیمت و هزینه‌ی کار چقدر است؟', k: 'قیمت هزینه چقدر تومان نرخ تعرفه پول', a: 'قیمت هر پروژه بعد از گفت‌وگو و مشخص شدن دامنه‌ی کار تعیین می‌شود و قبل از شروع، قطعی به شما اعلام می‌شود. گفت‌وگوی اولیه رایگان است.' },
+    { q: 'قیمت و هزینه‌ی کار چقدر است؟', k: 'قیمت هزینه چقدر تومان نرخ تعرفه پول', a: 'اول بررسی اولیه و نمونه‌ی کار را رایگان می‌بینید. بعد از اینکه دیدید چه‌قدر به دردتان می‌خورد، درباره‌ی هزینه‌ی منصفانه صحبت می‌کنیم.' },
     { q: 'ساخت سایت چقدر طول می‌کشد؟', k: 'زمان مدت طول چقدر سایت ساخت تحویل', a: 'سایت معرفی معمولاً چند روز تا دو هفته است. فروشگاه بسته به امکانات بیشتر طول می‌کشد. زمان دقیق قبل از شروع گفته می‌شود.' },
     { q: 'چه کارهایی را می‌شود خودکار کرد؟', k: 'اتوماسیون خودکار تکراری کار چه کارهایی', a: 'هر کار قاعده‌مند و تکراری: پاسخ به درخواست‌ها، گزارش‌گیری، ثبت داده، ارسال اعلان، بررسی دوره‌ای سیستم‌ها و ارجاع کار. اگر مراحلش مشخص است، می‌شود خودکارش کرد.' },
     { q: 'طراحی فروشگاه اینترنتی هم انجام می‌دهید؟', k: 'فروشگاه فروش آنلاین سبد خرید محصول', a: 'بله. فروشگاه با دسته‌بندی، جست‌وجو، سبد خرید، انتخاب مشخصات و پنل مدیریت محصول. نمونه‌اش در بخش طراحی سایت هست.' },
@@ -103,5 +110,37 @@
     n.addEventListener('change', upd); t.addEventListener('input', upd); upd();
   }
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js');
-  document.addEventListener('DOMContentLoaded', function () { support(); clock(); snow(); rotate(); reveal(); tilt(); parallax(); });
+  /* شمارنده‌ی وقت آزادشده */
+  function freed() {
+    var e = document.getElementById('freed'); if (!e) return; var m = 0;
+    function show() { var h = Math.floor(m / 60), r = m % 60; e.textContent = (h ? fa(h) + ' ساعت و ' : '') + fa(r) + ' دقیقه'; }
+    show(); if (calm) { m = 150; show(); return; }
+    setInterval(function () { m += 12; if (m > 480) m = 12; show(); }, 2200);
+  }
+  /* منوی شیشه‌ای: اول توضیح، بعد ورود */
+  function navpanel() {
+    var nav = document.querySelector('.nav'), p = document.getElementById('navpanel'); if (!nav || !p) return;
+    var links = nav.querySelectorAll('a'), cur = null;
+    function close() { p.hidden = true; cur = null; links.forEach(function (l) { l.classList.remove('on'); }); }
+    function open(a) {
+      cur = a; links.forEach(function (l) { l.classList.toggle('on', l === a); });
+      var pts = (a.dataset.p || '').split('|').map(function (t) { return '<li>' + t + '</li>'; }).join('');
+      p.innerHTML = '<div class="np-in"><span class="np-ic">' + a.dataset.ic + '</span><div class="np-tx"><b>' + a.dataset.t + '</b><p>' + a.dataset.d + '</p><ul>' + pts + '</ul></div>' +
+        '<div class="np-act"><a class="btn" href="' + a.getAttribute('href') + '">رفتن به ' + a.dataset.t + ' ←</a><button type="button" class="np-x" aria-label="بستن">✕</button></div></div>';
+      p.hidden = false; p.querySelector('.np-x').onclick = close;
+      p.querySelector('.btn').addEventListener('click', close);
+    }
+    links.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); if (cur === a) close(); else open(a); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.addEventListener('click', function (e) { if (cur && !e.target.closest('.site-head')) close(); });
+  }
+  function fab() {
+    var b = document.getElementById('homefab'); if (!b) return;
+    var home = !!document.getElementById('hero');
+    if (home) b.setAttribute('href', '#top');
+    function u() { b.hidden = window.scrollY < 500; }
+    window.addEventListener('scroll', u, { passive: true }); u();
+    if (home) b.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });
+  }
+  document.addEventListener('DOMContentLoaded', function () { freed(); navpanel(); fab(); support(); clock(); snow(); rotate(); reveal(); tilt(); parallax(); });
 })();

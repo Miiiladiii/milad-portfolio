@@ -5,29 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ساخت پنل و ابزار داخلی سازمانی | میلاد شیخ</title>
 <meta name="description" content="ساخت پنل وب فارسی و ابزار داخلی با ورود از Active Directory، لاگ ممیزی، Docker و تست خودکار. نمونه‌کار: پنل پورت سوییچ و تولید کانفیگ.">
-<link rel="canonical" href="https://TODO-DOMAIN.ir/internal-tools/">
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://hamyar.ir/internal-tools/">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0f766e">
 <meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="ساخت پنل و ابزار داخلی سازمانی | میلاد شیخ"><meta property="og:description" content="ساخت پنل وب فارسی و ابزار داخلی با ورود از Active Directory، لاگ ممیزی، Docker و تست خودکار. نمونه‌کار: پنل پورت سوییچ و تولید کانفیگ.">
-<meta property="og:url" content="https://TODO-DOMAIN.ir/internal-tools/"><meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://hamyar.ir/internal-tools/"><meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f766e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../style.css">
 <link rel="manifest" href="../manifest.webmanifest">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "ساخت پنل وب و ابزار داخلی فارسی برای سازمان", "serviceType": "پنل و ابزار داخلی", "inLanguage": "fa", "areaServed": "IR", "provider": {"@type": "Person", "name": "میلاد شیخ", "url": "https://TODO-DOMAIN.ir/"}, "description": "ساخت پنل وب فارسی و ابزار داخلی با ورود از Active Directory، لاگ ممیزی، Docker و تست خودکار. نمونه‌کار: پنل پورت سوییچ و تولید کانفیگ."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://TODO-DOMAIN.ir/"}, {"@type": "ListItem", "position": 2, "name": "پنل و ابزار داخلی", "item": "https://TODO-DOMAIN.ir/internal-tools/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "اطلاعات ما بیرون می‌رود؟", "acceptedAnswer": {"@type": "Answer", "text": "نه. پنل‌ها را برای اجرا روی سرور خودتان می‌سازم. رمز و کلید در کد و لاگ نمی‌ماند."}}, {"@type": "Question", "name": "کاربران با چه حسابی وارد می‌شوند؟", "acceptedAnswer": {"@type": "Answer", "text": "معمولاً با همان حساب سازمانی (AD/LDAP) و محدود به یک گروه مشخص."}}, {"@type": "Question", "name": "بعدا قابل تغییر است؟", "acceptedAnswer": {"@type": "Answer", "text": "بله. کد تمیز و تست‌دار است و مستندات تحویل می‌شود تا نگهداری ساده باشد."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "ساخت پنل وب و ابزار داخلی فارسی برای سازمان", "serviceType": "پنل و ابزار داخلی", "inLanguage": "fa", "areaServed": "IR", "provider": {"@type": "Person", "name": "میلاد شیخ", "url": "https://hamyar.ir/"}, "description": "ساخت پنل وب فارسی و ابزار داخلی با ورود از Active Directory، لاگ ممیزی، Docker و تست خودکار. نمونه‌کار: پنل پورت سوییچ و تولید کانفیگ."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://hamyar.ir/"}, {"@type": "ListItem", "position": 2, "name": "پنل و ابزار داخلی", "item": "https://hamyar.ir/internal-tools/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "اطلاعات ما بیرون می‌رود؟", "acceptedAnswer": {"@type": "Answer", "text": "نه. پنل‌ها را برای اجرا روی سرور خودتان می‌سازم. رمز و کلید در کد و لاگ نمی‌ماند."}}, {"@type": "Question", "name": "کاربران با چه حسابی وارد می‌شوند؟", "acceptedAnswer": {"@type": "Answer", "text": "معمولاً با همان حساب سازمانی (AD/LDAP) و محدود به یک گروه مشخص."}}, {"@type": "Question", "name": "بعدا قابل تغییر است؟", "acceptedAnswer": {"@type": "Answer", "text": "بله. کد تمیز و تست‌دار است و مستندات تحویل می‌شود تا نگهداری ساده باشد."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#top">رفتن به محتوا</a>
 <header class="site-head">
 <div class="wrap head-row"><a class="brand" id="clock" href="../index.html" aria-label="تاریخ و ساعت">میلاد شیخ</a><a class="btn btn-small" href="../index.html#contact">درخواست قیمت</a></div>
 <nav class="wrap nav" aria-label="منوی اصلی">
-<a href="../automation/index.html">اتوماسیون</a>
-<a href="../web-design/index.html">طراحی سایت</a>
-<a href="../agents/index.html">ایجنت و MCP</a>
-<a href="../projects/index.html">نمونه‌کارها</a>
-<a href="../about/index.html">درباره من</a>
-<a href="../index.html#contact">تماس</a>
+<a href="../automation/index.html" data-ic="⚙" data-t="اتوماسیون" data-d="کارهای تکراری شما را پیدا و به سامانه می‌سپاریم تا خودش انجام شود." data-p="پاسخ و ارجاع خودکار|گزارش و ثبت داده|ربات و ابزار داخلی">اتوماسیون</a>
+<a href="../web-design/index.html" data-ic="◧" data-t="طراحی سایت" data-d="سایت فارسی، سریع و روان روی گوشی، متناسب با کار شما، با پنل ساده برای ویرایش." data-p="سایت معرفی|فروشگاه اینترنتی|پنل مدیریت">طراحی سایت</a>
+<a href="../agents/index.html" data-ic="◎" data-t="ایجنت و MCP" data-d="هر کار حوصله‌سربر را به یک ایجنت هوش مصنوعی بسپارید. ساده توضیح می‌دهم." data-p="ایجنت هوشمند|MCP اتصال امن|Skill دستورالعمل آماده">ایجنت و MCP</a>
+<a href="../projects/index.html" data-ic="▦" data-t="نمونه‌کارها" data-d="پروژه‌های واقعی با عدد و وضعیت واقعی: فعال یا تحویل‌شده." data-p="سامانه‌های اتوماسیون|ابزارهای شبکه|سایت‌ها">نمونه‌کارها</a>
+<a href="../about/index.html" data-ic="●" data-t="درباره من" data-d="بیش از ۸ سال تجربه، از نصب شبکه تا ساخت سامانه‌های هوشمند." data-p="مسیر کاری|مهارت‌ها|اصول کار">درباره من</a>
+<a href="../index.html#contact" data-ic="✉" data-t="تماس" data-d="کارتان را بگویید. اول نتیجه را می‌بینید، بعد درباره‌ی هزینه صحبت می‌کنیم." data-p="واتس‌اپ|ایمیل|گیت‌هاب">تماس</a>
 </nav>
+<div class="navpanel" id="navpanel" hidden></div>
 </header>
 <main id="top">
 <nav class="crumbs wrap" aria-label="مسیر صفحه"><a href="../index.html">خانه</a> › <span>پنل و ابزار داخلی</span></nav><section class="page-hero"><div class="wrap"><span class="kicker">پنل و ابزار داخلی</span><h1>ساخت پنل وب و ابزار داخلی فارسی برای سازمان</h1><p class="lead">کارهایی که الان با اکسل، اسکریپت پراکنده یا درخواست به یک نفر انجام می‌شود را به یک پنل ساده، امن و ردیابی‌پذیر تبدیل می‌کنم.</p>
@@ -35,14 +36,14 @@
 
 
 <section><div class="wrap two"><div><h2>برای چه کسانی؟</h2><ul class="check"><li>سازمانی که کارهای تخصصی را باید هر بار به یک نفر بسپارد</li><li>تیم شبکه یا IT که می‌خواهد کار تکراری را به دیگران بدهد بدون ریسک</li><li>شرکتی که فرم و گزارش دستی زیاد دارد</li></ul></div>
-<div><h2>چه کارهایی انجام می‌دهم</h2><ul class="check"><li>پنل وب فارسی و موبایل‌پسند با Flask</li><li>ورود با Active Directory یا LDAP و دسترسی بر اساس گروه</li><li>لاگ ممیزی کامل: چه کسی، چه زمانی، چه کاری</li><li>اجرا با Docker و systemd روی سرور خودتان</li><li>اعتبارسنجی ورودی‌ها قبل از اجرای هر عملیات</li><li>تست خودکار، مستندات و دستور بازگشت</li></ul></div></div></section>
+<div><h2>چه کارهایی انجام می‌دهم</h2><ul class="check"><li>پنل وب فارسی و روان روی گوشی با Flask</li><li>ورود با Active Directory یا LDAP و دسترسی بر اساس گروه</li><li>لاگ ممیزی کامل: چه کسی، چه زمانی، چه کاری</li><li>اجرا با Docker و systemd روی سرور خودتان</li><li>اعتبارسنجی ورودی‌ها قبل از اجرای هر عملیات</li><li>تست خودکار، مستندات و دستور بازگشت</li></ul></div></div></section>
 <section id="examples" class="band"><div class="wrap"><span class="kicker">نمونه‌کار</span><h2>نمونه‌ها</h2>
 <p class="intro">اعداد مال همان پروژه است. نام سرور، IP و اطلاعات محرمانه حذف شده.</p>
 <div class="grid"><article class="card"><span class="badge badge-live">فعال</span><h3 style="margin-top:8px">پنل خودخدمتی پورت سوییچ</h3><p>یک‌سال نگهداری و توسعه. فهرست سوییچ‌ها از NetBox، وضعیت و فرمان پورت با SSH، ورود با AD، لاگ ممیزی هر عملیات و اجرا با Docker پشت HTTPS.</p><p class="result">۶٬۰۲۱ عملیات پورت روی ۱۳۱ سوییچ در ۲۹ سایت</p></article><article class="card"><span class="badge badge-done">تحویل‌شده</span><h3 style="margin-top:8px">تولید کانفیگ سوییچ Cisco</h3><p>پنل آفلاین که کانفیگ کامل IOS می‌سازد، ورودی‌ها (IP، ماسک، گیت‌وی، تداخل پورت) را قبل از ساخت بررسی می‌کند و خروجی را خط‌به‌خط با کانفیگ واقعی مقایسه می‌کند. به سوییچ وصل نمی‌شود.</p><p class="result">۷ پروفایل استخراج‌شده از مقایسه‌ی ۱۶ سوییچ واقعی</p></article><article class="card"><span class="badge badge-live">فعال</span><h3 style="margin-top:8px">نصب خودکار چاپگر برای کاربران</h3><p>کشف چاپگرها از جدول سوییچ‌های طبقات و ساخت بسته‌ی نصب برای ویندوز و مک از پورتال خودخدمتی. فهرست و ممیزی روزانه خودکار است.</p><p class="result">حدود ۴۰ چاپگر کشف‌شده در ۵ طبقه</p></article></div></div></section>
 
 <section id="pricing"><div class="wrap"><span class="kicker">قیمت</span><h2>قیمت پنل و ابزار داخلی</h2>
-<p class="intro">هر پروژه جداگانه قیمت‌گذاری می‌شود چون به دامنه‌ی کار بستگی دارد. مشاوره و قیمت اولیه رایگان است و قبل از شروع، قیمت قطعی را می‌گیرید.</p>
-<p class="price-val">قیمت بعد از گفت‌وگو و مشخص شدن دامنه‌ی کار، قبل از شروع.</p></div></section>
+<p class="intro">باور من این است که قیمت بعد از دیدن ارزش کار معنا دارد. بررسی اولیه و نمونه‌ی کار رایگان است. وقتی دیدید چه‌قدر به دردتان می‌خورد، درباره‌ی هزینه‌ی منصفانه صحبت می‌کنیم.</p>
+<p class="price-val">اول نتیجه را ببینید، بعد هزینه را مشخص می‌کنیم.</p></div></section>
 <section class="band"><div class="wrap"><span class="kicker">روش کار</span><h2>از اولین پیام تا تحویل</h2>
 <ol class="steps">
 <li><b>گفت‌وگو</b><span>مشکل و هدف را می‌شنوم. اگر ارزشش را نداشته باشد، صادقانه می‌گویم.</span></li>
@@ -58,11 +59,13 @@
 <ul class="contact">
 <li><a class="btn" href="mailto:milad.sheikh71@gmail.com">ایمیل</a></li>
 <li><a class="btn btn-ghost" href="https://wa.me/989370050365">واتس‌اپ</a></li>
+<li><a class="btn btn-ghost" href="https://github.com/Miiiladiii" target="_blank" rel="noopener">گیت‌هاب</a></li>
 </ul></div></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <nav class="foot-links" aria-label="خدمات"><a href="../web-design/index.html">طراحی سایت و فروشگاه</a><a href="../automation/index.html">اتوماسیون کارهای تکراری و IT</a><a href="../internal-tools/index.html">پنل و ابزار داخلی</a><a href="../network/index.html">شبکه و مانیتورینگ</a><a href="../agents/index.html">ایجنت و MCP</a><a href="../projects/index.html">نمونه‌کارها</a><a href="../about/index.html">درباره من</a><a href="../privacy/index.html">حریم خصوصی</a></nav>
-<p class="foot-c">ایمیل: <a href="mailto:milad.sheikh71@gmail.com">milad.sheikh71@gmail.com</a> · واتس‌اپ: <a href="https://wa.me/989370050365">۰۹۳۷۰۰۵۰۳۶۵</a></p>
+<p class="foot-c">ایمیل: <a href="mailto:milad.sheikh71@gmail.com">milad.sheikh71@gmail.com</a> · واتس‌اپ: <a href="https://wa.me/989370050365">۰۹۳۷۰۰۵۰۳۶۵</a> · <a href="https://github.com/Miiiladiii" target="_blank" rel="noopener">گیت‌هاب</a></p>
 <p>© ۱۴۰۵ میلاد شیخ</p></div></footer>
+<a class="home-fab" id="homefab" href="../index.html#top" aria-label="بازگشت به بالای صفحه اصلی" hidden>⌂ خانه</a>
 <script src="../script.js" defer></script>
 </body></html>
