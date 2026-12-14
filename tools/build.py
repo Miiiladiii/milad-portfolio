@@ -348,7 +348,7 @@ def _co(k,n):
     return f"<li>{n}</li>"
 TRUST_SEC = ('<section id="trust" class="trustsec"><div class="wrap"><span class="kicker">پشتوانه‌ی کار</span><h2>تجربه‌ی همکاری با شرکت‌های بزرگ کشور</h2>'
  '<p class="intro">بیش از <b>۸ سال</b> کار حرفه‌ای در شرکت‌هایی که میلیون‌ها کاربر دارند و خطا در آن‌ها جا ندارد. همان دقت و استانداردها را برای کسب‌وکار شما به کار می‌گیرم.</p>'
- '<ul class="cos">' + "".join(_co(k,n) for k,n in COS) + '</ul>'
+ '<div class="cobar" role="list" aria-label="شرکت‌ها"><div class="cotrack"><ul class="cos">' + "".join(_co(k,n) for k,n in COS) + '</ul><ul class="cos" aria-hidden="true">' + "".join(_co(k,n) for k,n in COS) + '</ul></div></div>'
  '<p class="note-s">این‌ها سوابق کاری من است. با هر کدام در قالب کارمند همکاری داشته‌ام.</p>'
  '<div class="cta"><a class="btn btn-ghost" href="about/">رزومه و سابقه‌ی کامل</a></div></div></section>\n')
 
