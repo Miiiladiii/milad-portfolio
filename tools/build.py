@@ -342,9 +342,9 @@ CONNECT_SEC = connect_sec()
 import os as _os
 COS = [("digikala","دیجی‌کالا"),("ofood","اُفود (گلرنگ)"),("fanap","فناپ"),("respina","رسپینا"),("shabdiz","شبدیز"),("damdaran","دامداران"),("raizco","هلدینگ رایزکو"),("asiatech","آسیاتک")]
 def _co(k,n):
-    for e in ("svg","webp","png"):
+    for e in ("svg","webp","png","jpg"):
         if _os.path.exists(_os.path.join(OUT,"assets","logos",k+"."+e)):
-            return f'<li class="lg"><img src="assets/logos/{k}.{e}" alt="{n}" height="40" loading="lazy" decoding="async"></li>'
+            return f'<li class="lg"><img src="assets/logos/{k}.{e}" alt="{n}" height="58" loading="lazy" decoding="async"></li>'
     return f"<li>{n}</li>"
 TRUST_SEC = ('<section id="trust" class="trustsec"><div class="wrap"><span class="kicker">پشتوانه‌ی کار</span><h2>تجربه‌ی همکاری با شرکت‌های بزرگ کشور</h2>'
  '<p class="intro">بیش از <b>۸ سال</b> کار حرفه‌ای در شرکت‌هایی که میلیون‌ها کاربر دارند و خطا در آن‌ها جا ندارد. همان دقت و استانداردها را برای کسب‌وکار شما به کار می‌گیرم.</p>'

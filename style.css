@@ -538,3 +538,5 @@ button,input,select,textarea{font-family:inherit}
 .cotrack .cos li.lg{padding:8px 20px}
 @keyframes comove{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.cobar{overflow:auto}.cotrack{animation:none}}
+.cotrack .cos li{height:84px;min-width:150px}
+.cotrack .cos li.lg img{height:58px;max-width:150px}
