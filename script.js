@@ -142,5 +142,23 @@
     window.addEventListener('scroll', u, { passive: true }); u();
     if (home) b.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });
   }
-  document.addEventListener('DOMContentLoaded', function () { freed(); navpanel(); fab(); support(); clock(); snow(); rotate(); reveal(); tilt(); parallax(); });
+  function scen() {
+    var root = document.getElementById('connect'); if (!root) return;
+    var tabs = [].slice.call(root.querySelectorAll('.sc-tab')), ps = [].slice.call(root.querySelectorAll('.sc')), bar = root.querySelector('.sc-bar');
+    var i = 0, t = null, hold = false, vis = false, MS = 7000;
+    function show(n) {
+      i = (n + ps.length) % ps.length;
+      tabs.forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      ps.forEach(function (p, k) { p.classList.remove('on'); if (k === i) { void p.offsetWidth; p.classList.add('on'); } });
+      bar.classList.remove('run'); void bar.offsetWidth; if (!calm && !hold && vis) bar.classList.add('run');
+      clearTimeout(t); if (!calm && !hold && vis) t = setTimeout(function () { show(i + 1); }, MS);
+    }
+    tabs.forEach(function (b, k) { b.addEventListener('click', function () { hold = true; show(k); }); });
+    root.addEventListener('mouseenter', function () { hold = true; clearTimeout(t); bar.classList.remove('run'); });
+    root.addEventListener('mouseleave', function () { hold = false; show(i); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { vis = e[0].isIntersecting; show(i); }, { threshold: 0.3 }).observe(root);
+    } else { vis = true; show(0); }
+  }
+  document.addEventListener('DOMContentLoaded', function () { scen(); freed(); navpanel(); fab(); support(); clock(); snow(); rotate(); reveal(); tilt(); parallax(); });
 })();

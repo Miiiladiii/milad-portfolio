@@ -317,26 +317,37 @@ def _ic2(k):
     if k=="any": return _svgi('<rect x="-22" y="-22" width="44" height="44" rx="12" fill="#475569"/><path d="M-9,0 h18 M0,-9 v18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')
     return ""
 CN = [("ig","اینستاگرام","پست و پیام"),("tg","تلگرام","خبر فوری به شما"),("wa","واتس‌اپ","جواب به مشتری"),("ml","ایمیل","نامه و اعلان"),("xl","اکسل","ثبت و گزارش"),("pay","پرداخت آنلاین","پول مشتری"),("sms","پیامک","یادآوری"),("acc","حسابداری","فاکتور خودکار")]
+SCEN = [
+ ("فروشگاه‌دار","ig","مشتری در اینستاگرام پیام داد","هر سفارش را دستی یادداشت می‌کردم و دیر جواب می‌دادم",
+  [("xl","سفارش در اکسل ثبت می‌شود"),("tg","خبر فوری به تلگرام شما می‌رسد"),("acc","فاکتور خودکار ساخته می‌شود"),("wa","جواب برای مشتری فرستاده می‌شود")]),
+ ("پزشک و وکیل","site","مشتری از سایت وقت گرفت","تلفنی هماهنگ می‌کردم و تقویم را دستی پر می‌کردم",
+  [("cal","وقت در تقویم شما نوشته می‌شود"),("sms","یادآوری برای مشتری فرستاده می‌شود"),("tg","خبر آن به شما می‌رسد"),("xl","پرونده‌اش ثبت می‌شود")]),
+ ("کافه و رستوران","wa","مشتری سفارش داد","سفارش‌ها روی کاغذ و گوشی گم می‌شد",
+  [("tg","سفارش به آشپزخانه خبر می‌شود"),("pay","پول به‌صورت آنلاین دریافت می‌شود"),("xl","فروش امروز ثبت می‌شود"),("sms","پیامک «سفارش آماده است» می‌رود")]),
+ ("فریلنسر و شرکت","site","درخواست پروژه از سایت رسید","هر ایمیل را باز می‌کردم و دستی جواب می‌دادم",
+  [("wa","جواب اولیه خودکار فرستاده می‌شود"),("xl","اطلاعات مشتری ذخیره می‌شود"),("cal","جلسه در تقویم گذاشته می‌شود"),("ml","گزارش هفتگی برایتان ایمیل می‌شود")]),
+ ("آرایشگاه و آموزشگاه","ig","مشتری وقت خواست","نوبت‌ها را دستی می‌نوشتم و یادآوری می‌کردم",
+  [("cal","نوبت رزرو می‌شود"),("sms","قبل از نوبت یادآوری می‌رود"),("pay","بیعانه گرفته می‌شود"),("tg","برنامه‌ی فردا برایتان می‌آید")]),
+ ("املاک و پیمانکار","site","کسی فرم سایت را پر کرد","مشتری‌ها لابه‌لای پیام‌ها گم می‌شدند",
+  [("tg","مشتری جدید فوری خبر می‌دهد"),("xl","لیست مشتری‌ها خودکار ساخته می‌شود"),("wa","کاتالوگ برایش فرستاده می‌شود"),("ml","دو روز بعد پیگیری می‌رود")]),
+]
 def connect_sec():
-    n=len(CN); pts=[]
-    for i in range(n):
-        a=-_m.pi/2+i*2*_m.pi/n
-        pts.append((50+41*_m.cos(a), 50+39*_m.sin(a)))
-    lines="".join(f'<line x1="50" y1="50" x2="{x:.1f}" y2="{y:.1f}" vector-effect="non-scaling-stroke"/>' for x,y in pts)
-    nodes="".join(f'<div class="cn" style="left:{x:.1f}%;top:{y:.1f}%">{_ic2(k)}<b>{t}</b><span>{d}</span></div>' for (k,t,d),(x,y) in zip(CN,pts))
-    def chain(items):
-        return '<div class="chain">'+'<i class="arr" aria-hidden="true">←</i>'.join(f'<div class="cs">{_ic2(k)}<span>{t}</span></div>' for k,t in items)+'</div>'
-    stories=[("فروشگاه",[("ig","مشتری در اینستاگرام پیام داد"),("site","سفارش در سایت ثبت شد"),("pay","پول آنلاین پرداخت شد"),("tg","خبر فوری به شما رسید"),("acc","فاکتور خودکار ساخته شد")]),
-             ("وکیل، پزشک، مشاور",[("site","مشتری در سایت وقت گرفت"),("cal","وقت در تقویم شما نوشته شد"),("sms","یادآوری به مشتری فرستاده شد"),("xl","در لیست کارها ثبت شد")]),
-             ("فریلنسر و شرکت",[("site","درخواست از سایت رسید"),("wa","جواب اولیه خودکار رفت"),("xl","اطلاعات مشتری ذخیره شد"),("ml","گزارش هفتگی به شما ایمیل شد")])]
-    st="".join(f'<div class="story"><h3>{t}</h3>{chain(c)}</div>' for t,c in stories)
+    tabs = "".join(f'<button type="button" class="sc-tab{" on" if i==0 else ""}" role="tab" aria-selected="{"true" if i==0 else "false"}" data-i="{i}">{j[0]}</button>' for i, j in enumerate(SCEN))
+    panels = ""
+    for i, (job, tk, trig, before, res) in enumerate(SCEN):
+        n = str(len(res)).translate(_FA)
+        lis = "".join(f'<li style="--d:{0.9+k*0.55:.2f}s">{_ic2(ic)}<span>{t}</span><b aria-hidden="true">✓</b></li>' for k, (ic, t) in enumerate(res))
+        panels += (f'<div class="sc{" on" if i==0 else ""}" role="tabpanel"><p class="sc-before"><em>قبلاً</em> {before}</p>'
+                   f'<div class="sc-row"><div class="sc-trig">{_ic2(tk)}<span>{trig}</span></div><i class="sc-ln" aria-hidden="true"></i>'
+                   f'<div class="chub">{_ic2("site")}<b>سایت شما</b><span>خودش کار می‌کند</span></div><i class="sc-ln" aria-hidden="true"></i>'
+                   f'<ul class="sc-res">{lis}</ul></div>'
+                   f'<p class="sc-sum"><b>{n} کار</b> خودش انجام شد و شما دست نزدید؛ فقط کار اصلی‌تان را کردید.</p></div>')
     return ('<section id="connect" class="connsec"><div class="wrap"><span class="kicker kd">همه‌چیز به هم وصل می‌شود</span><h2>سایت شما، وسط همه‌ی کارهایتان</h2>'
-      '<p class="intro">هر برنامه و سایتی که از آن استفاده می‌کنید، می‌شود به سایت شما وصل کرد. یکی خبر می‌دهد، یکی ثبت می‌کند، یکی فاکتور می‌زند، بدون اینکه شما دست بزنید.</p>'
-      f'<div class="cmap"><svg class="clines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>'
-      f'<div class="chub">{_ic2("site")}<b>سایت شما</b><span>مرکز همه‌چیز</span></div>{nodes}'
-      f'<div class="cn cany">{_ic2("any")}<b>و هر چیز دیگر</b><span>هر سیستمی که دارید</span></div></div>'
-      '<h3 class="chead">یک مثال ساده: وقتی یک مشتری می‌آید</h3>'+st+
-      '<div class="cta"><a class="btn btn-big" href="#contact">بگویید کارتان چیست؛ وصلش می‌کنیم</a></div></div></section>\n')
+      '<p class="intro">هر شغلی که دارید، کارهای تکراری‌اش را می‌شود به سایت سپرد. شغل خودتان را بزنید و ببینید چه اتفاقی می‌افتد.</p>'
+      f'<div class="sc-tabs" role="tablist" aria-label="شغل شما">{tabs}</div><div class="sc-bar" aria-hidden="true"><i></i></div>'
+      f'<div class="sc-stage">{panels}</div>'
+      '<p class="sc-any">و هر کار تکراری دیگری که دارید. <b>بگویید کارتان چیست؛ وصلش می‌کنیم.</b></p>'
+      '<div class="cta"><a class="btn btn-big" href="#contact">می‌خواهم برای کار من هم باشد</a></div></div></section>\n')
 CONNECT_SEC = connect_sec()
 
 import os as _os
