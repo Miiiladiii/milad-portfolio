@@ -157,6 +157,29 @@ def seg_html(n=None):
     return '<div class="grid g3">' + "".join(f'<article class="card"><h3>{a}</h3><p>{b}</p>' + (f'<p class="result">{c}</p>' if c.strip() else '') + '</article>' for a, b, c in SEGMENTS[:n]) + '</div>'
 
 
+
+WHY_SEC = ('<section id="why"><div class="wrap"><span class="kicker">چرا ما</span><h2>چرا سایت‌تان را به ما بسپارید؟</h2>'
+'<p class="intro">سایتی می‌گیرید که طبق استانداردهای روز ساخته شده، به شبکه‌های اجتماعی و پیام‌رسان‌هایتان وصل است، و خودتان بدون هیچ دانش فنی اداره‌اش می‌کنید.</p>'
+'<div class="grid g3">'
+'<article class="card"><div class="ico">✓</div><h3>طبق استاندارد روز</h3><p>سریع، امن، روان روی گوشی و آماده‌ی دیده‌شدن در گوگل. از همان روز اول درست ساخته می‌شود.</p></article>'
+'<article class="card"><div class="ico">⇄</div><h3>وصل به اینستاگرام، تلگرام و واتس‌اپ</h3><p>پست اینستاگرام روی سایت می‌آید و درخواست مشتری مستقیم به پیام‌رسان شما می‌رسد.</p></article>'
+'<article class="card"><div class="ico">☺</div><h3>مدیریت ساده، بدون دانش فنی</h3><p>محتوا را خودتان عوض می‌کنید، مثل فرستادن یک پیام. لازم نیست برنامه‌نویس باشید.</p></article>'
+'<article class="card"><div class="ico">∞</div><h3>بدون هزینه‌ی نگهداری</h3><p>سایت طوری ساخته می‌شود که برای نگه‌داری‌اش ماه‌به‌ماه پول ندهید.</p></article>'
+'<article class="card"><div class="ico">⚙</div><h3>کار تکراری‌تان خودکار می‌شود</h3><p>سفارش، فرم و گزارش خودشان انجام می‌شوند و وقت شما آزاد می‌ماند.</p></article>'
+'<article class="card"><div class="ico">◎</div><h3>اول نتیجه، بعد هزینه</h3><p>اول نمونه را می‌بینید، بعد درباره‌ی هزینه صحبت می‌کنیم.</p></article></div></div></section>')
+JOBS = ["فریلنسر","مغازه‌دار","وکیل","پزشک و کلینیک","فروشگاه آنلاین","هنرمند و عکاس","کافه و رستوران","آموزشگاه و مدرس","شرکت و اداره","آرایشگاه و سالن","پیمانکار و صنعتگر","املاک و مشاور"]
+JOBS_SEC = ('<section id="jobs" class="jobsec"><div class="wrap"><span class="kicker kd">برای هر کسب‌وکار</span><h2>هر کاری که دارید، سایت و سیستم خودکارش را می‌شود ساخت</h2>'
+'<p class="intro" style="color:#cfe8fb">چه آزاد کار کنید، چه مغازه داشته باشید، چه در اداره و شرکت باشید.</p></div>'
+'<div class="ribbon jobrib" aria-hidden="true"><div class="rtrack">' + "".join("<span>"+x+"</span>" for x in JOBS*2) + '</div></div>'
+'<div class="wrap"><ul class="chips jobchips">' + "".join("<li>"+x+"</li>" for x in JOBS) + '</ul></div></section>')
+LATE_SEC = ('<section id="late"><div class="wrap"><span class="kicker">چرا الان</span><h2>هر ماه تأخیر، یک قدم عقب‌ماندن است</h2>'
+'<div class="grid g3">'
+'<article class="card"><h3>مشتری اول در گوگل و اینستاگرام می‌گردد</h3><p>اگر سایت و حضور درستی نداشته باشید، سراغ رقیبی می‌رود که دارد.</p></article>'
+'<article class="card"><h3>رقیب‌ها دارند خودکار می‌کنند</h3><p>کسی که جواب مشتری را فوری می‌دهد و کارهایش را خودکار کرده، سریع‌تر جلو می‌رود.</p></article>'
+'<article class="card"><h3>وقت شما برنمی‌گردد</h3><p>هر روز که کار تکراری را دستی انجام دهید، ساعت‌هایی از دست می‌رود که جبران‌شدنی نیست.</p></article></div>'
+'<p class="late-end">فناوری منتظر کسی نمی‌ماند. امروز شروع کنید؛ اولین بررسی و نمونه با ماست.</p>'
+'<div class="cta"><a class="btn btn-big" href="#contact">همین امروز شروع کنیم</a></div></div></section>')
+
 SPECIAL = [
  ("◉","اتصال سایت به اینستاگرام","پست‌های صفحه‌ی اینستاگرامتان خودکار روی سایت می‌آید یا به محصولات فروشگاه تبدیل می‌شود. دیگر هر چیز را دوبار ثبت نمی‌کنید."),
  ("✉","ربات مناسب کار شما","ربات برای بله، ایتا، تلگرام یا واتس‌اپ که سفارش بگیرد، سوال‌ها را جواب بدهد، یادآوری بفرستد یا گزارش بدهد. متناسب با فعالیت خودتان طراحی می‌شود."),
@@ -247,7 +270,7 @@ def flow_svg_desktop():
     p += '<g transform="translate(556,132)"><g class="gear"><circle r="13" fill="#0c3560" stroke="#7dd3fc" stroke-width="2"/><circle r="5" fill="#7dd3fc"/></g></g></g>'
     # outputs
     for i, (k, yc, n, l) in enumerate(outs):
-        p += f'<g><rect x="70" y="{yc-34}" width="150" height="68" rx="16" class="fn"/>' + _ico(k, 112, yc) + f'<text x="170" y="{yc-2}" class="ft">{n}</text><text x="170" y="{yc+17}" class="fs">{l}</text></g>'
+        p += f'<g><rect x="6" y="{yc-34}" width="208" height="68" rx="16" class="fn"/>' + _ico(k, 40, yc) + f'<text x="138" y="{yc-2}" class="ft">{n}</text><text x="138" y="{yc+17}" class="fs">{l}</text></g>'
     p += '</svg>'
     return p
 
@@ -269,7 +292,57 @@ def flow_svg_mobile():
     for k, xc, n in outs:
         p += f'<g><rect x="{xc-38}" y="470" width="76" height="92" rx="14" class="fn"/>' + _ico(k, xc, 504) + f'<text x="{xc}" y="548" class="ft sm">{n}</text></g>'
     p += '<text x="180" y="596" class="fs">سفارش، پیام و گزارش خودکار می‌رسد</text></svg>'
-    return p
+    return p.replace('igg','igm')
+
+
+import math as _m
+def _svgi(inner): return f'<svg viewBox="-24 -24 48 48" width="44" height="44" aria-hidden="true">{inner}</svg>'
+def _ic2(k):
+    if k=="ig": return _svgi('<defs><linearGradient id="igg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".4" stop-color="#fa7e1e"/><stop offset=".7" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="-22" y="-22" width="44" height="44" rx="12" fill="url(#igg2)"/><rect x="-12" y="-12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="2.4"/><circle r="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="7.5" cy="-7.5" r="1.6" fill="#fff"/>')
+    if k in ("tg","wa","ml","xl"):
+        return _svgi(_ico(k,0,0))
+    if k=="pay": return _svgi('<rect x="-22" y="-22" width="44" height="44" rx="12" fill="#7c3aed"/><rect x="-13" y="-9" width="26" height="18" rx="3" fill="#fff"/><rect x="-13" y="-4" width="26" height="4" fill="#7c3aed"/><rect x="-9" y="3" width="8" height="3" rx="1" fill="#7c3aed"/>')
+    if k=="sms": return _svgi('<rect x="-22" y="-22" width="44" height="44" rx="12" fill="#0ea5e9"/><path d="M-12,-10 h24 v16 h-14 l-6,6 v-6 h-4 z" fill="#fff"/>')
+    if k=="acc": return _svgi('<rect x="-22" y="-22" width="44" height="44" rx="12" fill="#e11d48"/><rect x="-11" y="-13" width="22" height="26" rx="3" fill="#fff"/><path d="M-6,-6 h12 M-6,0 h12 M-6,6 h7" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/>')
+    if k=="cal": return _svgi('<rect x="-22" y="-22" width="44" height="44" rx="12" fill="#14b8a6"/><rect x="-13" y="-11" width="26" height="23" rx="3" fill="#fff"/><rect x="-13" y="-11" width="26" height="7" fill="#0f766e"/><circle cx="-5" cy="3" r="2.4" fill="#14b8a6"/><circle cx="4" cy="3" r="2.4" fill="#14b8a6"/>')
+    if k=="site": return _svgi('<rect x="-22" y="-22" width="44" height="44" rx="12" fill="#0369a1"/><rect x="-14" y="-12" width="28" height="24" rx="3" fill="#fff"/><rect x="-14" y="-12" width="28" height="7" fill="#7dd3fc"/><rect x="-10" y="0" width="9" height="8" fill="#bae6fd"/><rect x="2" y="0" width="8" height="3" fill="#bae6fd"/>')
+    if k=="any": return _svgi('<rect x="-22" y="-22" width="44" height="44" rx="12" fill="#475569"/><path d="M-9,0 h18 M0,-9 v18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')
+    return ""
+CN = [("ig","اینستاگرام","پست و پیام"),("tg","تلگرام","خبر فوری به شما"),("wa","واتس‌اپ","جواب به مشتری"),("ml","ایمیل","نامه و اعلان"),("xl","اکسل","ثبت و گزارش"),("pay","پرداخت آنلاین","پول مشتری"),("sms","پیامک","یادآوری"),("acc","حسابداری","فاکتور خودکار")]
+def connect_sec():
+    n=len(CN); pts=[]
+    for i in range(n):
+        a=-_m.pi/2+i*2*_m.pi/n
+        pts.append((50+41*_m.cos(a), 50+39*_m.sin(a)))
+    lines="".join(f'<line x1="50" y1="50" x2="{x:.1f}" y2="{y:.1f}" vector-effect="non-scaling-stroke"/>' for x,y in pts)
+    nodes="".join(f'<div class="cn" style="left:{x:.1f}%;top:{y:.1f}%">{_ic2(k)}<b>{t}</b><span>{d}</span></div>' for (k,t,d),(x,y) in zip(CN,pts))
+    def chain(items):
+        return '<div class="chain">'+'<i class="arr" aria-hidden="true">←</i>'.join(f'<div class="cs">{_ic2(k)}<span>{t}</span></div>' for k,t in items)+'</div>'
+    stories=[("فروشگاه",[("ig","مشتری در اینستاگرام پیام داد"),("site","سفارش در سایت ثبت شد"),("pay","پول آنلاین پرداخت شد"),("tg","خبر فوری به شما رسید"),("acc","فاکتور خودکار ساخته شد")]),
+             ("وکیل، پزشک، مشاور",[("site","مشتری در سایت وقت گرفت"),("cal","وقت در تقویم شما نوشته شد"),("sms","یادآوری به مشتری فرستاده شد"),("xl","در لیست کارها ثبت شد")]),
+             ("فریلنسر و شرکت",[("site","درخواست از سایت رسید"),("wa","جواب اولیه خودکار رفت"),("xl","اطلاعات مشتری ذخیره شد"),("ml","گزارش هفتگی به شما ایمیل شد")])]
+    st="".join(f'<div class="story"><h3>{t}</h3>{chain(c)}</div>' for t,c in stories)
+    return ('<section id="connect" class="connsec"><div class="wrap"><span class="kicker kd">همه‌چیز به هم وصل می‌شود</span><h2>سایت شما، وسط همه‌ی کارهایتان</h2>'
+      '<p class="intro">هر برنامه و سایتی که از آن استفاده می‌کنید، می‌شود به سایت شما وصل کرد. یکی خبر می‌دهد، یکی ثبت می‌کند، یکی فاکتور می‌زند، بدون اینکه شما دست بزنید.</p>'
+      f'<div class="cmap"><svg class="clines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>'
+      f'<div class="chub">{_ic2("site")}<b>سایت شما</b><span>مرکز همه‌چیز</span></div>{nodes}'
+      f'<div class="cn cany">{_ic2("any")}<b>و هر چیز دیگر</b><span>هر سیستمی که دارید</span></div></div>'
+      '<h3 class="chead">یک مثال ساده: وقتی یک مشتری می‌آید</h3>'+st+
+      '<div class="cta"><a class="btn btn-big" href="#contact">بگویید کارتان چیست؛ وصلش می‌کنیم</a></div></div></section>\n')
+CONNECT_SEC = connect_sec()
+
+import os as _os
+COS = [("digikala","دیجی‌کالا"),("ofood","اُفود (گلرنگ)"),("fanap","فناپ"),("respina","رسپینا"),("shabdiz","شبدیز"),("damdaran","دامداران"),("raizco","هلدینگ رایزکو"),("asiatech","آسیاتک")]
+def _co(k,n):
+    for e in ("svg","webp","png"):
+        if _os.path.exists(_os.path.join(OUT,"assets","logos",k+"."+e)):
+            return f'<li class="lg"><img src="assets/logos/{k}.{e}" alt="{n}" height="40" loading="lazy" decoding="async"></li>'
+    return f"<li>{n}</li>"
+TRUST_SEC = ('<section id="trust" class="trustsec"><div class="wrap"><span class="kicker">پشتوانه‌ی کار</span><h2>تجربه‌ی همکاری با شرکت‌های بزرگ کشور</h2>'
+ '<p class="intro">بیش از <b>۸ سال</b> کار حرفه‌ای در شرکت‌هایی که میلیون‌ها کاربر دارند و خطا در آن‌ها جا ندارد. همان دقت و استانداردها را برای کسب‌وکار شما به کار می‌گیرم.</p>'
+ '<ul class="cos">' + "".join(_co(k,n) for k,n in COS) + '</ul>'
+ '<p class="note-s">این‌ها سوابق کاری من است. با هر کدام در قالب کارمند همکاری داشته‌ام.</p>'
+ '<div class="cta"><a class="btn btn-ghost" href="about/">رزومه و سابقه‌ی کامل</a></div></div></section>\n')
 
 FLOW_SEC = ('<section id="flow" class="flowsec"><div class="wrap"><span class="kicker kd">ببینید چطور کار می‌کند</span><h2>همه‌چیز به هم وصل می‌شود و خودش کار می‌کند</h2>'
   '<p class="intro">یک پست در اینستاگرام می‌گذارید. خودش روی سایت می‌آید، سفارش مشتری به تلگرام و واتس‌اپ شما می‌رسد و در اکسل ثبت می‌شود. شما فقط کار اصلی‌تان را می‌کنید.</p>'
@@ -541,7 +614,7 @@ hm += f'''<section class="hero-full" id="hero"><div class="scene" aria-hidden="t
 </div><a class="scroll-hint" href="#automation" aria-label="پایین‌تر">↓</a></section>
 <div class="ribbon" aria-hidden="true"><div class="rtrack">{"".join("<span>"+x+"</span>" for x in R1*2)}</div></div>
 
-{FLOW_SEC}<section id="automation"><div class="wrap"><span class="kicker">اتوماسیون</span><h2>هر کار تکراری، حتی آن‌هایی که فکرش را هم نمی‌کنید، خودکار می‌شود</h2>
+{TRUST_SEC}{FLOW_SEC}{CONNECT_SEC}{WHY_SEC}<section id="automation"><div class="wrap"><span class="kicker">اتوماسیون</span><h2>هر کار تکراری، حتی آن‌هایی که فکرش را هم نمی‌کنید، خودکار می‌شود</h2>
 <p class="intro">کاری که روزی فقط ۱۰ دقیقه وقت می‌گیرد، در یک سال کاری بیش از <b>۴۰ ساعت</b> از عمر شماست. چند کار از این دست را خودکار کنید و ببینید چه‌قدر وقت آزاد می‌شود.</p>
 <div class="benefits"><div><strong>⏱</strong><b>وقت آزاد</b><span>ساعت‌هایی که صرف کار تکراری می‌شد، به کار اصلی شما برمی‌گردد.</span></div><div><strong>✓</strong><b>خطای کمتر</b><span>سامانه هر بار دقیقاً همان مراحل را انجام می‌دهد، بدون خستگی و فراموشی.</span></div><div><strong>∞</strong><b>همیشه آماده</b><span>شب و جمعه و تعطیلات هم کار انجام می‌شود، بدون اینکه شما باشید.</span></div></div>
 {auto_map_html("", 4)}
@@ -559,7 +632,7 @@ hm += f'''<section class="hero-full" id="hero"><div class="scene" aria-hidden="t
 {ig_home("")}<section id="try-first"><div class="wrap"><span class="kicker">بدون ریسک</span><h2>اول ببینید، بعد درباره‌ی هزینه صحبت می‌کنیم</h2>
 <ol class="steps"><li><b>کارتان را بگویید</b><span>یک کار تکراری که شما را خسته می‌کند.</span></li><li><b>نتیجه را ببینید</b><span>بررسی و نمونه‌ی اولیه‌ی کار رایگان است.</span></li><li><b>بعد هزینه</b><span>وقتی دیدید چه‌قدر به دردتان می‌خورد، هزینه‌ی منصفانه را با هم مشخص می‌کنیم.</span></li></ol></div></section>
 {SPECIAL_SEC}
-
+{JOBS_SEC}{LATE_SEC}
 <div class="ribbon rib2" aria-hidden="true"><div class="rtrack rev">{"".join("<span>"+x+"</span>" for x in R2*2)}</div></div>
 {CONTACT}
 {foot(r)}'''
@@ -586,7 +659,7 @@ nf += """<section class="page-hero" style="padding:90px 0"><div class="wrap" sty
 <div class="cta" style="justify-content:center"><a class="btn" href="/">صفحه اصلی</a><a class="btn btn-ghost" href="/automation/">اتوماسیون</a><a class="btn btn-ghost" href="/web-design/">طراحی سایت</a></div></div></section>""" + foot("/")
 write("404.html", nf)
 write("manifest.webmanifest", json.dumps({"name": "میلاد شیخ | اتوماسیون و طراحی سایت", "short_name": "میلاد شیخ", "lang": "fa", "dir": "rtl", "start_url": "./index.html", "display": "standalone", "background_color": "#f3f8fd", "theme_color": "#0369a1", "icons": []}, ensure_ascii=False))
-files = ["./", "index.html", "style.css", "script.js", "assets/img/marjandokht-cover.webp"] + [p + "/index.html" for p in (["instagram"] if IG_POSTS else []) + ["agents", "automation", "web-design", "internal-tools", "network", "projects", "about", "privacy"]]
+files = ["./", "index.html", "style.css", "fonts/Vazirmatn.woff2", "script.js", "assets/img/marjandokht-cover.webp"] + [p + "/index.html" for p in (["instagram"] if IG_POSTS else []) + ["agents", "automation", "web-design", "internal-tools", "network", "projects", "about", "privacy"]]
 write("sw.js", "const V='v'+" + json.dumps(str(__import__('time').time())) + ";const F=" + json.dumps(files) + ";\nself.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});\nself.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});\nself.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});\n")
 write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*.css\n  Cache-Control: public, max-age=3600\n/*.js\n  Cache-Control: public, max-age=3600\n")
 

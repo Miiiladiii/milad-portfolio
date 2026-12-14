@@ -1,9 +1,10 @@
 {
   "brand": "میلاد شیخ",
-  "instagram_username": "hamyar",
+  "instagram_username": "hamyar.site",
   "required_hashtag": "سایت",
   "whatsapp": "989370050365",
   "limit": 60,
   "hide": [],
-  "pin": []
+  "pin": [],
+  "behold_feed": "https://feeds.behold.so/PpcRCjgeD5RsFskcKqMS"
 }

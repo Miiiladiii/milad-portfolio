@@ -23,7 +23,8 @@ def redact(msg, token):
 
 def http_get(url, token, timeout=30):
     try:
-        with urllib.request.urlopen(url, timeout=timeout) as r:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; site-sync)"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.read()
     except urllib.error.HTTPError as e:
         body = e.read()[:300].decode("utf-8", "replace")
@@ -84,14 +85,32 @@ def save_image(raw, dest_base):
         return name
 
 
+def from_behold(feed):
+    """Convert a Behold JSON feed (public URL, no secret) to the Instagram-API shape used below."""
+    def conv(x):
+        kind = (x.get("mediaType") or "IMAGE").upper()
+        d = {"id": str(x.get("id", "")), "caption": x.get("caption") or "", "media_type": kind,
+             "media_url": x.get("mediaUrl"), "thumbnail_url": x.get("thumbnailUrl"),
+             "permalink": x.get("permalink", ""), "timestamp": x.get("timestamp", "")}
+        kids = x.get("children") or []
+        if kids:
+            d["children"] = {"data": [{"media_type": (k.get("mediaType") or "IMAGE").upper(),
+                                       "media_url": k.get("mediaUrl"), "thumbnail_url": k.get("thumbnailUrl")} for k in kids]}
+        return d
+    return [conv(x) for x in feed.get("posts", [])], {"username": feed.get("username", ""), "name": ""}
+
+
 def main():
-    token = os.environ.get("IG_TOKEN")
-    if not token:
-        sys.exit("IG_TOKEN is not set")
     cfg = json.loads((ROOT / "data" / "instagram.json").read_text(encoding="utf-8"))
-    refresh_token(token)
-    me = api("me", token, fields="username,name")
-    media = fetch_media(token, cfg["limit"])
+    token = os.environ.get("IG_TOKEN")
+    if cfg.get("behold_feed"):
+        media, me = from_behold(json.loads(http_get(cfg["behold_feed"], None)))
+    elif token:
+        refresh_token(token)
+        me = api("me", token, fields="username,name")
+        media = fetch_media(token, cfg["limit"])
+    else:
+        sys.exit("neither behold_feed nor IG_TOKEN is set")
     chosen = select_posts(media, cfg["required_hashtag"], cfg.get("hide", []), cfg.get("pin", []), cfg["limit"])
     print(f"{len(media)} posts fetched, {len(chosen)} tagged #{cfg['required_hashtag']}")
     if media and not chosen:

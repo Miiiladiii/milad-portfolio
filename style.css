@@ -1,3 +1,4 @@
+@font-face{font-family:"Vazirmatn";src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* میلاد شیخ | ویترین. موبایل‌اول، بدون فونت و منبع خارجی */
 :root{
   --ink:#0b1220; --muted:#526072; --line:#dbe6f1; --bg:#f3f8fd; --card:#fff;
@@ -7,7 +8,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;font-size:16px;line-height:1.95;color:var(--ink);background:var(--bg);overflow-wrap:break-word}
+body{margin:0;font-family:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.95;color:var(--ink);background:var(--bg);overflow-wrap:break-word}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--accent-d)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
@@ -424,8 +425,8 @@ h2.rv.in::after{width:64px}
 .flow-svg{width:100%;height:auto;display:block;margin:10px auto 0;max-width:960px}
 .flow-svg.fm{display:none;max-width:420px}
 .fn{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.32);stroke-width:1.5}
-.ft{fill:#fff;font:700 15px Tahoma,sans-serif;text-anchor:middle}
-.fs{fill:#b6d4ee;font:12px Tahoma,sans-serif;text-anchor:middle}
+.ft{fill:#fff;font:700 15px "Vazirmatn",Tahoma,sans-serif;text-anchor:middle}
+.fs{fill:#b6d4ee;font:12px "Vazirmatn",Tahoma,sans-serif;text-anchor:middle}
 .ft.dk{fill:#0c3560;font-size:15px}.fs.dk{fill:#475569}
 .ft.sm{font-size:12px}
 .flow-svg g[transform] .gear,.gear{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
@@ -472,3 +473,39 @@ h2.rv.in::after{width:64px}
 .iglb-tx{padding:22px;display:flex;flex-direction:column;gap:10px}
 .iglb-tx p{margin:0;white-space:pre-line}.iglb-tx span{color:var(--muted);font-size:.85rem}
 .iglb-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+
+.jobsec{background:linear-gradient(160deg,#0a2a52,#0369a1);color:#fff;padding:46px 0 34px;text-align:center}
+.jobsec h2{color:#fff}.jobrib{background:rgba(255,255,255,.08);font-size:1.15rem;padding:16px 0;margin:22px 0}
+.jobchips{justify-content:center;margin-top:8px}.jobchips li{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)}
+.late-end{margin:22px 0 4px;font-weight:700;font-size:1.1rem;text-align:center}#late .cta{justify-content:center}
+
+button,input,select,textarea{font-family:inherit}
+
+.connsec{background:linear-gradient(180deg,#0a2a52,#08213f);color:#fff;padding:56px 0}
+.connsec h2,.connsec h3{color:#fff}.connsec .intro{color:#cfe8fb}
+.cmap{position:relative;height:470px;margin:26px auto 80px;max-width:900px}
+.clines{position:absolute;inset:0;width:100%;height:100%}
+.clines line{stroke:rgba(125,211,252,.55);stroke-width:2;stroke-dasharray:6 7;animation:cdash 1.6s linear infinite}
+@keyframes cdash{to{stroke-dashoffset:-26}}
+.cn,.chub{position:absolute;transform:translate(-50%,-50%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:10px 8px;width:148px;backdrop-filter:blur(3px)}
+.cn b,.chub b{font-size:.95rem}.cn span,.chub span{font-size:.78rem;color:#b6d4ee;line-height:1.5}
+.chub{left:50%;top:50%;width:170px;background:rgba(255,255,255,.96);color:#0c3560;border:2px solid #7dd3fc;box-shadow:0 0 0 10px rgba(56,189,248,.15),0 0 40px rgba(56,189,248,.35);animation:hubp 3s ease-in-out infinite}
+.chub span{color:#475569}
+@keyframes hubp{50%{box-shadow:0 0 0 18px rgba(56,189,248,.08),0 0 50px rgba(56,189,248,.5)}}
+.cany{left:50%;top:calc(100% + 34px);transform:translate(-50%,-50%);flex-direction:row;gap:8px;width:auto;padding:8px 14px}
+.chead{text-align:center;margin:30px 0 14px;font-size:1.1rem}
+.story{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;margin:12px 0}
+.story h3{margin:0 0 10px;font-size:1rem;color:#7dd3fc}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cs{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;width:112px;font-size:.8rem;line-height:1.5}
+.arr{font-style:normal;color:#7dd3fc;font-size:1.4rem}
+.connsec .cta{justify-content:center;margin-top:20px}
+@media(max-width:760px){.cmap{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.clines{display:none}
+.cn,.chub,.cany{position:static;transform:none;width:auto}.chub{grid-column:1/-1;order:-1}.cany{grid-column:1/-1;flex-direction:column}
+.cs{width:calc(50% - 20px)}.arr{display:none}.chain{gap:10px}}
+
+.trustsec{padding:44px 0;text-align:center;background:#fff;border-block:1px solid var(--line)}
+.cos{list-style:none;margin:20px 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cos li{padding:10px 20px;border-radius:12px;background:linear-gradient(180deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd;color:#0c3560;font-weight:700;font-size:1.02rem}
+.trustsec .cta{justify-content:center}
+.cos li.lg{padding:10px 18px;background:#fff;border-color:var(--line)}.cos li.lg img{display:block;height:40px;width:auto;max-width:140px;object-fit:contain}

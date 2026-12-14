@@ -21,8 +21,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
-          if [ -z "$IG_TOKEN" ]; then echo "IG_TOKEN not set yet; skipping"; exit 0; fi
-          python3 tools/sync_instagram.py
+          python3 tools/sync_instagram.py || echo "sync skipped (no posts yet or feed unavailable)"
       - run: python3 tools/build.py
       - name: Commit if changed
         run: |
