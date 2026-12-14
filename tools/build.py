@@ -209,13 +209,21 @@ IG_POSTS, IG_CFG, IG_DATA = _load_ig()
 IG_USER = IG_DATA.get("account", {}).get("username") or IG_CFG.get("instagram_username", "")
 _e = lambda x: _h.escape(str(x), quote=True)
 
-def ig_card(p, r):
-    imgs = [r + i for i in p["images"]]; cap = p.get("caption", ""); short = (cap[:100] + "…") if len(cap) > 100 else cap
+def ig_card(p, r, feat=False):
+    imgs = [r + i for i in p["images"]]; cap = (p.get("caption", "") or "").strip()
+    lines = [x.strip() for x in cap.split("\n") if x.strip()]
+    title = lines[0] if lines else "نمونه‌ی جدید"
+    if len(title) > 80: title = title[:78].rstrip() + "…"
+    body = " ".join(lines[1:]) if len(lines) > 1 else ""
+    if len(body) > 140: body = body[:138].rstrip() + "…"
     badge = f'<span class="ig-multi">❐ {str(len(imgs)).translate(_FA)}</span>' if len(imgs) > 1 else ""
-    tg = "".join(f"<i>#{_e(t)}</i>" for t in p.get("tags", [])[:2])
-    return (f'<article class="igc" data-tags="{_e("|".join(p.get("tags", [])))}" data-images="{_e(json.dumps(imgs))}" data-caption="{_e(cap)}" data-date="{_e(fa_date(p["timestamp"]))}" '
-            f'data-link="{_e(p["permalink"])}" tabindex="0" role="button" aria-label="مشاهده‌ی پست"><div class="ig-ph"><img src="{_e(imgs[0])}" alt="{_e(short or "پست اینستاگرام")}" width="540" height="540" loading="lazy" decoding="async">{badge}'
-            f'<div class="ig-ov"><p>{_e(short)}</p></div></div><div class="ig-meta"><span>{_e(fa_date(p["timestamp"]))}</span>{tg}</div></article>')
+    tg = "".join(f"<i>#{_e(t)}</i>" for t in p.get("tags", [])[:3])
+    d = fa_date(p["timestamp"])
+    cls = "igc feat" if feat else "igc"
+    return (f'<article class="{cls}" data-tags="{_e("|".join(p.get("tags", [])))}" data-images="{_e(json.dumps(imgs))}" data-caption="{_e(cap)}" data-date="{_e(d)}" '
+            f'data-link="{_e(p["permalink"])}" tabindex="0" role="button" aria-label="{_e(title)}"><div class="ig-ph"><img src="{_e(imgs[0])}" alt="{_e(title)}" width="720" height="540" loading="lazy" decoding="async">{badge}</div>'
+            f'<div class="ig-body"><span class="ig-date">{_e(d)}</span><h3>{_e(title)}</h3>' + (f'<p>{_e(body)}</p>' if body else '') +
+            f'<div class="ig-meta">{tg}<span class="ig-go">مشاهده ←</span></div></div></article>')
 
 IG_LB = ('<div class="iglb" id="iglb" hidden role="dialog" aria-modal="true" aria-label="نمایش پست"><div class="iglb-card"><button class="iglb-x" aria-label="بستن">✕</button>'
          '<div class="iglb-img"><button class="iglb-n ignx" aria-label="بعدی">‹</button><img id="iglb-i" alt=""><button class="iglb-n igpv" aria-label="قبلی">›</button><span class="iglb-c" id="iglb-c"></span></div>'
@@ -225,9 +233,9 @@ def ig_home(r=""):
     if not IG_POSTS: return ""
     ig = f'<a class="btn btn-ghost" href="https://instagram.com/{_e(IG_USER)}" target="_blank" rel="noopener">صفحه‌ی اینستاگرام</a>' if IG_USER else ""
     demo = '<p class="ig-demo">نمونه‌ی پیش‌نمایش: پست‌های واقعی بعد از اتصال اینستاگرام جایگزین می‌شود.</p>' if IG_DATA.get("demo") else ""
-    return ('<section id="instagram" class="band"><div class="wrap"><span class="kicker">اینستاگرام</span><h2>آخرین کارها، مستقیم از اینستاگرام</h2>'
-            '<p class="intro">هر پستی که در اینستاگرام می‌گذاریم، خودکار اینجا هم می‌آید. همین بخش نمونه‌ای از اتوماسیون است: کسی پست را روی سایت نمی‌گذارد.</p>' + demo +
-            '<div class="ig-grid">' + "".join(ig_card(p, r) for p in IG_POSTS[:6]) + '</div>'
+    return ('<section id="instagram" class="band"><div class="wrap"><span class="kicker">اینستاگرام</span><h2>تازه‌ترین کارها</h2>'
+            '<p class="intro">هر کاری که منتشر می‌شود، چند لحظه بعد همین‌جا هم نمایش داده می‌شود. این بخش خودش به‌روز می‌شود.</p>' + demo +
+            '<div class="ig-grid ig-home">' + "".join(ig_card(p, r, i == 0) for i, p in enumerate(IG_POSTS[:7])) + '</div>'
             f'<div class="cta"><a class="btn" href="{r}instagram/index.html">همه‌ی پست‌ها</a>{ig}</div></div></section>' + IG_LB)
 
 # ---------------- flow diagram (Instagram -> site -> Telegram...) ----------------
