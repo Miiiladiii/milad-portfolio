@@ -578,3 +578,7 @@ button,input,select,textarea{font-family:inherit}
 @keyframes scflowv{to{background-position:0 30px}}.sc .chub{width:auto}}
 @media(prefers-reduced-motion:reduce){.sc.on .sc-res li,.sc.on .sc-trig{animation:none;opacity:1}.sc-res li b{opacity:1;transform:none;animation:none!important}.sc-ln,.sc-bar.run i{animation:none}}
 .sc .chub{order:0;grid-column:auto}.sc .sc-row>*{grid-column:auto}
+
+/* keep task cards from overlapping: spacing = (viewport + card) / number of cards */
+@media(max-width:1100px){.tk[style*="--i:5"],.tk[style*="--i:6"]{display:none}.tk{animation-duration:11s;animation-delay:calc(var(--i) * -2.2s)}}
+@media(max-width:700px){.tk[style*="--i:4"]{display:none}.tk{width:100px;animation-duration:8.8s}.tk span{font-size:.72rem}}
